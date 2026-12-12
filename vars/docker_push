@@ -1,4 +1,4 @@
-def  call(String ImageName, String ImageTag){
+def  call(String ImageName, String ImageTag, String DockerHUbUsername){
   withCredentials([
     usernamePassword(
       credentialsId: 'DockerHubCred',
@@ -6,7 +6,7 @@ def  call(String ImageName, String ImageTag){
       passwordVariable: 'DOCKER_PASS'
     )
   ]){
-    sh "docker login -u "${DOCKER_USER}" -p "${DOCKER_PASS}"
-  }
-  sh "docker push ${ImageName}:${ImageTag}"
+    sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
+}
+    sh "docker push ${DockerHubUsername}/${ImageName}:${ImageTag}"
 }
